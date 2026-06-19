@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickCart — بوابة الدراسة | ENG.MUSTAFA AL DAYOUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">QuickCart</div>
+      <div class="sidebar-sub">Study Portal · MERN</div>
+
+      <nav>
+        <div class="nav-group">البداية</div>
+        <a class="nav-link" href="#hero">الرئيسية</a>
+        <a class="nav-link" href="#overview">نظرة عامة</a>
+        <a class="nav-link" href="#architecture">المعمارية</a>
+
+        <div class="nav-group">التقنيات — أين توجد؟</div>
+        <a class="nav-link" href="#react">React</a>
+        <a class="nav-link" href="#router">React Router</a>
+        <a class="nav-link" href="#express">Express.js</a>
+        <a class="nav-link" href="#mongodb">MongoDB</a>
+
+        <div class="nav-group">عمق تقني</div>
+        <a class="nav-link" href="#glossary">قاموس المصطلحات</a>
+        <a class="nav-link" href="#tech-stack">كل التقنيات</a>
+        <a class="nav-link" href="#npm-packages">أوامر package.json</a>
+        <a class="nav-link" href="#code">الأكواد المهمة</a>
+        <a class="nav-link" href="#flow">تدفق البيانات</a>
+        <a class="nav-link" href="#api">API Endpoints</a>
+        <a class="nav-link" href="#files">خريطة الملفات</a>
+        <a class="nav-link" href="#qa">أسئلة المناقشة</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <!-- Hero -->
+      <header class="hero" id="hero">
+        <span class="hero-badge">University Project · Full-Stack MERN</span>
+        <h1>بوابة دراسة مشروع QuickCart</h1>
+        <p>
+          دليل تفاعلي شامل لفهم المشروع قبل المناقشة: أين توجد React و React Router و Express و MongoDB،
+          شرح الأكواد الأساسية، وتدفق البيانات من المتصفح إلى قاعدة البيانات.
+        </p>
+        <div class="hero-meta">
+          <span><strong>M</strong> MongoDB</span>
+          <span><strong>E</strong> Express.js</span>
+          <span><strong>R</strong> React</span>
+          <span><strong>N</strong> Node.js</span>
+        </div>
+        <a class="open-app" href="http://localhost:3000" target="_blank">↗ افتح التطبيق الحي</a>
+      </header>
+
+      <!-- Overview -->
+      <section id="overview">
+        <div class="section-label">01 — Overview</div>
+        <h2>ما هو QuickCart؟</h2>
+        <p>
+          <strong>QuickCart</strong> تطبيق تجارة إلكترونية (E-commerce) مبني بـ MERN Stack.
+          المستخدم يسجّل الدخول عبر JWT، يتصفح 24 منتجاً في 4 فئات، يضيف للسلة (محلياً في المتصفح)،
+          ينفّذ checkout وهمي، ويشاهد طلباته. المدير (Admin) يدير المنتجات عبر CRUD REST API.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon">🔐</div>
+            <h4>Authentication</h4>
+            <p>JWT + bcrypt — تسجيل، دخول، حماية المسارات</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🛍️</div>
+            <h4>Products</h4>
+            <p>CRUD + فلاتر Category و Price في الواجهة</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🛒</div>
+            <h4>Cart</h4>
+            <p>React Context + localStorage — بدون قاعدة بيانات</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📦</div>
+            <h4>Orders</h4>
+            <p>Checkout وهمي — isPaid=true بدون Stripe</p>
+          </div>
+        </div>
+
+        <h3>حسابات تجريبية</h3>
+        <table>
+          <thead><tr><th>الدور</th><th>Email</th><th>Password</th></tr></thead>
+          <tbody>
+            <tr><td>مستخدم</td><td><code>user@quickcart.com</code></td><td><code>user123</code></td></tr>
+            <tr><td>مدير</td><td><code>admin@quickcart.com</code></td><td><code>admin123</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Architecture -->
+      <section id="architecture">
+        <div class="section-label">02 — Architecture</div>
+        <h2>معمارية المشروع</h2>
+        <p>المشروع مقسّم إلى 3 طبقات رئيسية تتواصل عبر HTTP REST (JSON):</p>
+
+        <div class="flow">
+          <div class="flow-row">
+            <div class="flow-box highlight">المتصفح Browser</div>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-row">
+            <div class="flow-box">React Frontend<br><small>port 3000</small></div>
+          </div>
+          <div class="flow-arrow">↓ HTTP + JWT Bearer</div>
+          <div class="flow-row">
+            <div class="flow-box">Express API<br><small>port 5000</small></div>
+          </div>
+          <div class="flow-arrow">↓ Mongoose ODM</div>
+          <div class="flow-row">
+            <div class="flow-box highlight">MongoDB<br><small>port 27017</small></div>
+          </div>
+        </div>
+
+        <div class="explain">
+          <strong>فصل المسؤوليات (Separation of Concerns):</strong>
+          Routes تربط URL بالـ Controller، Controller ينفّذ المنطق، Model يعرّف شكل البيانات في MongoDB.
+          Frontend لا يتصل بقاعدة البيانات مباشرة — فقط عبر API.
+        </div>
+      </section>
+
+      <!-- Glossary -->
+      <section id="glossary">
+        <div class="section-label">02b — Glossary</div>
+        <h2>قاموس المصطلحات — كل كلمة إنجليزية مشروحة</h2>
+        <p>كل مصطلح تقني في المشروع — معناه بالعربية، مع إمكانية البحث والتصفية.</p>
+        <input type="text" class="glossary-search" id="glossarySearch" placeholder="ابحث: JWT, State, Middleware, CRUD..." />
+        <div class="glossary-cats">
+          <button class="cat-btn active" data-cat="all">الكل</button>
+          <button class="cat-btn" data-cat="mern">MERN</button>
+          <button class="cat-btn" data-cat="react">React</button>
+          <button class="cat-btn" data-cat="backend">Backend</button>
+          <button class="cat-btn" data-cat="db">Database</button>
+          <button class="cat-btn" data-cat="auth">Auth</button>
+          <button class="cat-btn" data-cat="general">عام</button>
+        </div>
+        <div class="glossary-grid" id="glossaryGrid"></div>
+      </section>
+
+      <!-- Tech Stack -->
+      <section id="tech-stack">
+        <div class="section-label">02c — Technologies</div>
+        <h2>كل التقنيات المستخدمة — أين توجد؟</h2>
+        <div class="tech-stack-grid">
+          <div class="tech-card"><h4>React 18</h4><div class="where">frontend/src/*.jsx</div><p>واجهة المستخدم — Components، Pages، Context، Hooks</p></div>
+          <div class="tech-card"><h4>React Router DOM</h4><div class="where">App.jsx · main.jsx</div><p>Routes, Route, Navigate, BrowserRouter — التنقل في SPA</p></div>
+          <div class="tech-card"><h4>Vite</h4><div class="where">frontend/vite.config.js</div><p>Dev server port 3000 + Proxy يوجّه /api → 5000</p></div>
+          <div class="tech-card"><h4>Tailwind CSS</h4><div class="where">tailwind.config.cjs · index.css</div><p>Utility-first styling — luxury minimal design</p></div>
+          <div class="tech-card"><h4>Node.js</h4><div class="where">backend/server.js</div><p>تشغيل JavaScript على الخادم (Server-side)</p></div>
+          <div class="tech-card"><h4>Express.js</h4><div class="where">backend/routes · controllers</div><p>REST API — /api/auth, /api/products, /api/orders</p></div>
+          <div class="tech-card"><h4>MongoDB</h4><div class="where">docker-compose.yml · config/db.js</div><p>NoSQL Database — port 27017</p></div>
+          <div class="tech-card"><h4>Mongoose</h4><div class="where">backend/models/</div><p>ODM — Schemas: User, Product, Order</p></div>
+          <div class="tech-card"><h4>JWT (jsonwebtoken)</h4><div class="where">authController · authMiddleware</div><p>Token-based Authentication — stateless</p></div>
+          <div class="tech-card"><h4>bcryptjs</h4><div class="where">models/User.js</div><p>Password hashing — pre('save') hook</p></div>
+          <div class="tech-card"><h4>CORS</h4><div class="where">server.js → app.use(cors())</div><p>يسمح Frontend (3000) يتصل Backend (5000)</p></div>
+          <div class="tech-card"><h4>Docker</h4><div class="where">docker-compose.yml</div><p>MongoDB container — docker compose up -d</p></div>
+          <div class="tech-card"><h4>npm scripts</h4><div class="where">backend/ · frontend/ package.json</div><p>npm run dev · start · seed · build — أوامر التشغيل</p></div>
+        </div>
+      </section>
+
+      <!-- npm scripts -->
+      <section id="npm-packages">
+        <div class="section-label">02d — package.json Scripts</div>
+        <h2>أوامر <code>package.json</code> — ماذا تفعل؟ لماذا؟ أين؟</h2>
+        <p>
+          كل أمر في قسم <code>scripts</code> تكتبه كـ <code>npm run اسم-الأمر</code>.
+          المكتبات في <code>dependencies</code> هي ما يستورده الكود فعلياً في المشروع.
+        </p>
+
+        <h3>Backend — الأوامر</h3>
+        <table>
+          <thead>
+            <tr><th>الأمر</th><th>ينفّذ</th><th>ماذا يفعل</th><th>لماذا</th><th>أين في QuickCart</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>npm run dev</code></td>
+              <td><code>nodemon server.js</code></td>
+              <td>يشغّل REST API على port 5000</td>
+              <td>nodemon يعيد التشغيل تلقائياً عند حفظ أي ملف</td>
+              <td><code>backend/server.js</code></td>
+            </tr>
+            <tr>
+              <td><code>npm start</code></td>
+              <td><code>node server.js</code></td>
+              <td>يشغّل الخادم بدون مراقبة</td>
+              <td>للإنتاج — لا حاجة لـ nodemon</td>
+              <td>نفس <code>server.js</code></td>
+            </tr>
+            <tr>
+              <td><code>npm run seed</code></td>
+              <td><code>node seed.js</code></td>
+              <td>يحمّل users + 24 منتج</td>
+              <td>إعادة بذر كامل يدوياً</td>
+              <td><code>seed.js</code> → <code>config/seedData.js</code></td>
+            </tr>
+            <tr>
+              <td><code>npm run seed:products</code></td>
+              <td><code>node seed-products.js</code></td>
+              <td>يحمّل المنتجات فقط</td>
+              <td>بدون مسح حسابات المستخدمين</td>
+              <td><code>seed-products.js</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="explain" style="margin-top:1rem">
+          عند <code>npm run dev</code> في Backend، <code>server.js</code> يتصل بـ MongoDB ثم يستدعي
+          <code>seedIfEmpty()</code> — إذا DB فارغة يضيف admin و user والمنتجات <strong>بدون</strong> تشغيل seed يدوياً.
+        </div>
+
+        <h3>Frontend — الأوامر</h3>
+        <table>
+          <thead>
+            <tr><th>الأمر</th><th>ينفّذ</th><th>ماذا يفعل</th><th>لماذا</th><th>أين في QuickCart</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>npm run dev</code></td>
+              <td><code>vite</code></td>
+              <td>خادم تطوير + Hot Reload</td>
+              <td>التغيير في JSX يظهر فوراً</td>
+              <td>port <strong>3000</strong> · <code>vite.config.js</code></td>
+            </tr>
+            <tr>
+              <td><code>npm run build</code></td>
+              <td><code>vite build</code></td>
+              <td>ملفات جاهزة للنشر في <code>dist/</code></td>
+              <td>قبل رفع الموقع لاستضافة</td>
+              <td>React + Tailwind مُجمّعة</td>
+            </tr>
+            <tr>
+              <td><code>npm run preview</code></td>
+              <td><code>vite preview</code></td>
+              <td>معاينة <code>dist/</code> محلياً</td>
+              <td>اختبار build قبل النشر</td>
+              <td>بعد <code>npm run build</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="explain" style="margin-top:1rem">
+          <code>vite.config.js</code> يوجّه <code>/api/*</code> → <code>localhost:5000</code> — لذلك
+          <code>fetch('/api/products')</code> في <code>api.js</code> يصل للـ Backend أثناء التطوير.
+        </div>
+
+        <h3>Backend — المكتبات (dependencies) — أين تُستخدم؟</h3>
+        <table>
+          <thead><tr><th>المكتبة</th><th>ماذا تعمل</th><th>أين في المشروع</th></tr></thead>
+          <tbody>
+            <tr><td><code>express</code></td><td>REST API framework</td><td><code>server.js</code> · <code>routes/</code> · <code>controllers/</code></td></tr>
+            <tr><td><code>mongoose</code></td><td>ربط Node.js بـ MongoDB</td><td><code>models/User.js</code> · <code>Product.js</code> · <code>Order.js</code></td></tr>
+            <tr><td><code>jsonwebtoken</code></td><td>إنشاء/فك JWT</td><td><code>authController.js</code> · <code>authMiddleware.js</code></td></tr>
+            <tr><td><code>bcryptjs</code></td><td>تشفير password</td><td><code>models/User.js</code> (pre save) · login compare</td></tr>
+            <tr><td><code>cors</code></td><td>يسمح طلبات من :3000</td><td><code>server.js</code> → <code>app.use(cors())</code></td></tr>
+            <tr><td><code>dotenv</code></td><td>يقرأ <code>.env</code></td><td><code>JWT_SECRET</code> · <code>MONGODB_URI</code> · <code>PORT</code></td></tr>
+            <tr><td><code>mongodb-memory-server</code></td><td>MongoDB مؤقت</td><td><code>config/db.js</code> عند <code>USE_MEMORY_DB=true</code></td></tr>
+            <tr><td><code>nodemon</code></td><td>dev — إعادة تشغيل تلقائية</td><td>devDependencies — مع <code>npm run dev</code> فقط</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Frontend — المكتبات — أين تُستخدم؟</h3>
+        <table>
+          <thead><tr><th>المكتبة</th><th>ماذا تعمل</th><th>أين في المشروع</th></tr></thead>
+          <tbody>
+            <tr><td><code>react</code></td><td>Components + State + Hooks</td><td>كل <code>frontend/src/**/*.jsx</code></td></tr>
+            <tr><td><code>react-dom</code></td><td>عرض React على الصفحة</td><td><code>main.jsx</code> → <code>createRoot(#root)</code></td></tr>
+            <tr><td><code>react-router-dom</code></td><td>تنقل SPA</td><td><code>App.jsx</code> · <code>ProtectedRoute.jsx</code></td></tr>
+            <tr><td><code>vite</code></td><td>dev server + build</td><td><code>vite.config.js</code> · scripts dev/build</td></tr>
+            <tr><td><code>tailwindcss</code></td><td>تنسيق UI</td><td><code>index.css</code> · classes في Components</td></tr>
+          </tbody>
+        </table>
+
+        <h3>ملف package.json كامل — Backend</h3>
+        <div class="code-wrap">
+          <div class="code-header"><span>backend/package.json</span><button class="copy-btn">نسخ</button></div>
+          <pre><code>{
+  "scripts": {
+    "start": "node server.js",       // npm start — production
+    "dev": "nodemon server.js",      // npm run dev — تطوير يومي
+    "seed": "node seed.js",          // npm run seed — بذر كامل
+    "seed:products": "node seed-products.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",            // ← server.js
+    "mongoose": "^8.7.0",            // ← models/
+    "jsonwebtoken": "^9.0.2",        // ← JWT auth
+    "bcryptjs": "^2.4.3",            // ← passwords
+    "cors": "^2.8.5",                // ← server.js
+    "dotenv": "^16.4.5",             // ← .env
+    "mongodb-memory-server": "^10.4.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"              // ← npm run dev فقط
+  }
+}</code></pre>
+        </div>
+
+        <h3>أسئلة متوقعة</h3>
+        <div class="accordion-item">
+          <button class="accordion-q">ما الفرق بين npm run dev و npm start في Backend؟</button>
+          <div class="accordion-a">dev يستخدم nodemon — يعيد التشغيل عند التعديل. start يستخدم node مباشرة — للإنتاج.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-q">لماذا nodemon في devDependencies وليس dependencies؟</button>
+          <div class="accordion-a">لأنه أداة تطوير فقط — الخادم في production لا يحتاج nodemon، يكفيه node server.js.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-q">هل أحتاج npm run seed؟</button>
+          <div class="accordion-a">عادةً لا — server.js يستدعي seedIfEmpty() تلقائياً. seed يدوي فقط لإعادة تعيين البيانات.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-q">ما وظيفة package-lock.json؟</button>
+          <div class="accordion-a">ملف تلقائي — يثبت إصدارات الحزم عند npm install. للمناقشة ركّز على scripts و dependencies أعلاه.</div>
+        </div>
+      </section>
+
+      <!-- React -->
+      <section id="react">
+        <div class="section-label">03 — React</div>
+        <h2>React — أين يوجد وكيف يعمل؟</h2>
+
+        <div class="tech-block">
+          <div class="tech-block-header">
+            <div class="tech-logo react">React</div>
+            <div>
+              <h3 style="margin:0">مكتبة بناء واجهة المستخدم (UI)</h3>
+              <p style="margin:0;font-size:0.85rem">المجلد الرئيسي: <code style="color:var(--gold)">frontend/src/</code></p>
+            </div>
+          </div>
+          <p>
+            React يبني واجهة تفاعلية بـ <strong>Components</strong> (مكوّنات قابلة لإعادة الاستخدام)
+            و<strong>State</strong> (حالة تتغير وتُحدّث الشاشة تلقائياً).
+          </p>
+
+          <h3>أهم الملفات</h3>
+          <ul class="file-list">
+            <li>frontend/src/main.jsx <span>← نقطة دخول React — يركّب التطبيق على #root</span></li>
+            <li>frontend/src/App.jsx <span>← المكوّن الجذري — يجمع الصفحات</span></li>
+            <li>frontend/src/pages/*.jsx <span>← صفحات كاملة (Home, Cart, Checkout...)</span></li>
+            <li>frontend/src/components/*.jsx <span>← مكوّنات UI (Navbar, ProductCard...)</span></li>
+            <li>frontend/src/context/*.jsx <span>← إدارة الحالة العامة (Auth + Cart)</span></li>
+          </ul>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span>frontend/src/main.jsx</span><button class="copy-btn">نسخ</button></div>
+          <pre><code>import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+import { AuthProvider } from './context/AuthContext';
+import { CartProvider } from './context/CartContext';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  &lt;React.StrictMode&gt;
+    &lt;BrowserRouter&gt;
+      &lt;AuthProvider&gt;
+        &lt;CartProvider&gt;
+          &lt;App /&gt;
+        &lt;/CartProvider&gt;
+      &lt;/AuthProvider&gt;
+    &lt;/BrowserRouter&gt;
+  &lt;/React.StrictMode&gt;
+);</code></pre>
+        </div>
+        <div class="code-does">
+          <h4>🔍 ما يفعله هذا الكود؟</h4>
+          <ol>
+            <li><span class="line-ref">import ReactDOM</span> — يستورد أداة رسم React على عنصر HTML</li>
+            <li><span class="line-ref">BrowserRouter</span> — يفعّل React Router لقراءة URL وتغيير الصفحات</li>
+            <li><span class="line-ref">AuthProvider</span> — يلف التطبيق ويوفر user + token لكل المكوّنات</li>
+            <li><span class="line-ref">CartProvider</span> — يلف التطبيق ويوفر السلة (cartItems) للكل</li>
+            <li><span class="line-ref">createRoot().render()</span> — يرسم شجرة المكوّنات داخل <code>&lt;div id="root"&gt;</code> في index.html</li>
+            <li><span class="line-ref">StrictMode</span> — وضع React للتحذير من أخطاء محتملة أثناء التطوير</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- React Router -->
+      <section id="router">
+        <div class="section-label">04 — React Router</div>
+        <h2>React Router — التنقل بين الصفحات</h2>
+
+        <div class="tech-block">
+          <div class="tech-block-header">
+            <div class="tech-logo router">Router</div>
+            <div>
+              <h3 style="margin:0">مكتبة Routing لـ SPA</h3>
+              <p style="margin:0;font-size:0.85rem">الملفات: <code style="color:var(--gold)">App.jsx</code> + <code style="color:var(--gold)">ProtectedRoute.jsx</code></p>
+            </div>
+          </div>
+          <p>
+            SPA = Single Page Application — الصفحة لا تُعاد تحميلها بالكامل؛ React Router يغيّر المكوّن المعروض
+            حسب URL (مثل <code>/cart</code> أو <code>/admin/products</code>).
+          </p>
+
+          <h3>المسارات في المشروع</h3>
+          <table>
+            <thead><tr><th>المسار</th><th>الصفحة</th><th>الحماية</th></tr></thead>
+            <tbody>
+              <tr><td><code>/</code></td><td>Home</td><td>عام</td></tr>
+              <tr><td><code>/products/:id</code></td><td>ProductDetails</td><td>عام</td></tr>
+              <tr><td><code>/cart</code></td><td>Cart</td><td>عام</td></tr>
+              <tr><td><code>/checkout</code></td><td>Checkout</td><td>يتطلب login في الصفحة</td></tr>
+              <tr><td><code>/login</code></td><td>Login</td><td>عام</td></tr>
+              <tr><td><code>/orders</code></td><td>MyOrders</td><td>ProtectedRoute</td></tr>
+              <tr><td><code>/admin/products</code></td><td>AdminProducts</td><td>ProtectedRoute adminOnly</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span>frontend/src/components/ProtectedRoute.jsx</span><button class="copy-btn">نسخ</button></div>
+          <pre><code>const ProtectedRoute = ({ children, adminOnly = false }) => {
+  const { user, loading } = useAuth();
+
+  if (loading) return &lt;LoadingState /&gt;;
+  if (!user) return &lt;Navigate to="/login" replace /&gt;;
+  if (adminOnly && !user.isAdmin) return &lt;Navigate to="/" replace /&gt;;
+
+  return children;
+};</code></pre>
+        </div>
+        <div class="code-does">
+          <h4>🔍 ما يفعله هذا الكود؟</h4>
+          <ol>
+            <li><span class="line-ref">useAuth()</span> — يجلب user و loading من AuthContext</li>
+            <li>إذا <strong>loading</strong> — يعرض spinner (ينتظر قراءة localStorage)</li>
+            <li>إذا <strong>!user</strong> — يوجّه لـ <code>/login</code> (Navigate)</li>
+            <li>إذا <strong>adminOnly && !isAdmin</strong> — يمنع غير المدير ويوجّه للرئيسية</li>
+            <li>وإلا — يعرض <strong>children</strong> (الصفحة المحمية: Orders أو Admin)</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Express -->
+      <section id="express">
+        <div class="section-label">05 — Express.js</div>
+        <h2>Express — الخادم و REST API</h2>
+
+        <div class="tech-block">
+          <div class="tech-block-header">
+            <div class="tech-logo express">Express</div>
+            <div>
+              <h3 style="margin:0">إطار Node.js لبناء API</h3>
+              <p style="margin:0;font-size:0.85rem">المجلد: <code style="color:var(--gold)">backend/</code></p>
+            </div>
+          </div>
+          <p>
+            Express يستقبل طلبات HTTP من Frontend، يمرّرها عبر Middleware (مثل JWT)،
+            ثم Controller ينفّذ المنطق ويرجع JSON.
+          </p>
+
+          <ul class="file-list">
+            <li>backend/server.js <span>← نقطة الدخول — Express app + routes</span></li>
+            <li>backend/routes/*.js <span>← تعريف URLs (/api/auth, /api/products...)</span></li>
+            <li>backend/controllers/*.js <span>← المنطق (login, CRUD, orders)</span></li>
+            <li>backend/middleware/authMiddleware.js <span>← protect + admin</span></li>
+          </ul>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span>backend/server.js</span><button class="copy-btn">نسخ</button></div>
+          <pre><code>const app = express();
+app.use(cors());           // يسمح لـ React (3000) بالاتصال
+app.use(express.json());   // يقرأ body كـ JSON
+
+app.use('/api/auth', authRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/orders', orderRoutes);
+
+const startServer = async () => {
+  await connectDB();      // MongoDB
+  await seedIfEmpty();    // بيانات تجريبية
+  app.listen(5000);
+};</code></pre>
+        </div>
+        <div class="code-does">
+          <h4>🔍 ما يفعله server.js؟</h4>
+          <ol>
+            <li><span class="line-ref">express()</span> — ينشئ تطبيق Express</li>
+            <li><span class="line-ref">cors()</span> — Middleware يسمح لـ React (منفذ 3000) بالاتصال</li>
+            <li><span class="line-ref">express.json()</span> — Middleware يحوّل body الطلب من JSON لـ JavaScript object</li>
+            <li><span class="line-ref">app.use('/api/...')</span> — يربط كل prefix بملف routes منفصل</li>
+            <li><span class="line-ref">connectDB()</span> — يتصل بـ MongoDB قبل تشغيل الخادم</li>
+            <li><span class="line-ref">seedIfEmpty()</span> — إذا DB فارغة يضيف users و 24 منتج تجريبي</li>
+            <li><span class="line-ref">listen(5000)</span> — يبدأ استقبال HTTP requests على port 5000</li>
+          </ol>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span>backend/routes/productRoutes.js</span><button class="copy-btn">نسخ</button></div>
+          <pre><code>router.get('/', getProducts);                    // الجميع
+router.get('/:id', getProductById);              // الجميع
+router.post('/', protect, admin, createProduct); // Admin فقط
+router.put('/:id', protect, admin, updateProduct);
+router.delete('/:id', protect, admin, deleteProduct);</code></pre>
+        </div>
+        <div class="code-does">
+          <h4>🔍 ما يفعل productRoutes.js؟</h4>
+          <ol>
+            <li><span class="line-ref">GET /</span> — أي شخص يجلب كل المنتجات (getProducts)</li>
+            <li><span class="line-ref">GET /:id</span> — أي شخص يجلب منتج واحد بالـ ID</li>
+            <li><span class="line-ref">POST /</span> — Admin فقط: protect يتحقق JWT → admin يتحقق isAdmin → createProduct</li>
+            <li><span class="line-ref">PUT /:id</span> — Admin يعدّل منتج</li>
+            <li><span class="line-ref">DELETE /:id</span> — Admin يحذف منتج</li>
+            <li>Middleware يُنفَّذ <strong>بالترتيب</strong> من اليسار لليمين قبل Controller</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- MongoDB -->
+      <section id="mongodb">
+        <div class="section-label">06 — MongoDB</div>
+        <h2>MongoDB — قاعدة البيانات</h2>
+
+        <div class="tech-block">
+          <div class="tech-block-header">
+            <div class="tech-logo mongo">Mongo</div>
+            <div>
+              <h3 style="margin:0">NoSQL Document Database</h3>
+              <p style="margin:0;font-size:0.85rem">الملفات: <code style="color:var(--gold)">backend/models/</code> + <code style="color:var(--gold)">backend/config/db.js</code></p>
+            </div>
+          </div>
+          <p>
+            البيانات تُخزَّن كـ <strong>Documents</strong> (مثل JSON) في <strong>Collections</strong>.
+            Mongoose هو ODM يربط Node.js بـ MongoDB ويعرّف Schemas.
+          </p>
+
+          <h3>Models (Collections) الثلاثة</h3>
+          <table>
+            <thead><tr><th>Model</th><th>الملف</th><th>الحقول المهمة</th></tr></thead>
+            <tbody>
+              <tr><td>User</td><td><code>models/User.js</code></td><td>name, email, password (hashed), isAdmin</td></tr>
+              <tr><td>Product</td><td><code>models/Product.js</code></td><td>name, price, category, stock, image</td></tr>
+              <tr><td>Order</td><td><code>models/Order.js</code></td><td>user, orderItems[], shippingAddress, totalPrice, status</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span>backend/config/db.js</span><button class="copy-btn">نسخ</button></div>
+          <pre><code>const connectDB = async () => {
+  let uri = process.env.MONGODB_URI;
+
+  if (process.env.USE_MEMORY_DB === 'true') {
+    memoryServer = await MongoMemoryServer.create({ binary: { version: '7.0.14' } });
+    uri = memoryServer.getUri('quickcart');
+  }
+
+  const conn = await mongoose.connect(uri);
+  console.log(`MongoDB connected: ${conn.connection.host}`);
+};</code></pre>
+        </div>
+        <div class="code-does">
+          <h4>🔍 ما يفعل db.js؟</h4>
+          <ol>
+            <li>يقرأ <span class="line-ref">MONGODB_URI</span> من ملف .env</li>
+            <li>إذا <span class="line-ref">USE_MEMORY_DB=true</span> — ينشئ MongoDB مؤقت في الذاكرة (بدون Docker)</li>
+            <li><span class="line-ref">mongoose.connect(uri)</span> — يفتح اتصال دائم بقاعدة البيانات</li>
+            <li>عند الفشل — يطبع رسائل مساعدة (Docker، winget، memory mode) ويوقف البرنامج</li>
+          </ol>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span>backend/models/User.js — bcrypt hook</span><button class="copy-btn">نسخ</button></div>
+          <pre><code>userSchema.pre('save', async function (next) {
+  if (!this.isModified('password')) return next();
+  this.password = await bcrypt.hash(this.password, 10);
+  next();
+});
+
+userSchema.methods.matchPassword = async function (enteredPassword) {
+  return bcrypt.compare(enteredPassword, this.password);
+};</code></pre>
+        </div>
+        <div class="code-does">
+          <h4>🔍 ما يفعل User model (bcrypt)؟</h4>
+          <ol>
+            <li><span class="line-ref">pre('save')</span> — hook ينفّذ <strong>قبل</strong> حفظ User في MongoDB</li>
+            <li>إذا password تغيّر — <span class="line-ref">bcrypt.hash(password, 10)</span> يحوّله لـ hash</li>
+            <li>10 = عدد rounds (كلما زاد كان أبطأ وأأمن)</li>
+            <li><span class="line-ref">matchPassword()</span> — عند login يقارن password المدخل مع hash المخزّن</li>
+            <li>لا نخزّن password أبداً كنص صريح — أمان أساسي</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Important Code -->
+      <section id="code">
+        <div class="section-label">07 — Important Code</div>
+        <h2>شرح الأكواد المهمة — مع «ما يفعله هذا الكود»</h2>
+        <p>كل تبويب: الكود الأصلي + شرح سطر بسطر لما يحدث عند التنفيذ.</p>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-group="code" data-tab="jwt">JWT protect</button>
+          <button class="tab-btn" data-group="code" data-tab="login">Login + JWT</button>
+          <button class="tab-btn" data-group="code" data-tab="cart">Cart Context</button>
+          <button class="tab-btn" data-group="code" data-tab="api">API Service</button>
+          <button class="tab-btn" data-group="code" data-tab="order">Create Order</button>
+          <button class="tab-btn" data-group="code" data-tab="app">App Routes</button>
+        </div>
+
+        <div class="tab-panel active" data-group="code" data-tab="jwt">
+          <div class="code-wrap">
+            <div class="code-header"><span>backend/middleware/authMiddleware.js</span><button class="copy-btn">نسخ</button></div>
+            <pre><code>const protect = async (req, res, next) => {
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return res.status(401).json({ message: 'Not authorized' });
+
+  const decoded = jwt.verify(token, process.env.JWT_SECRET);
+  req.user = await User.findById(decoded.id).select('-password');
+  next();  // انتقل للـ controller
+};</code></pre>
+          </div>
+          <div class="code-does">
+            <h4>🔍 ما يفعل protect middleware؟</h4>
+            <ol>
+              <li>يقرأ header <span class="line-ref">Authorization</span> ويستخرج token بعد كلمة Bearer</li>
+              <li>بدون token → يرجع <strong>401 Unauthorized</strong> ويوقف الطلب</li>
+              <li><span class="line-ref">jwt.verify(token, JWT_SECRET)</span> — يفك تشفير token ويستخرج user id</li>
+              <li><span class="line-ref">User.findById</span> — يجلب User من MongoDB (بدون password)</li>
+              <li>يضع User في <span class="line-ref">req.user</span> — Controller يستخدمه لاحقاً</li>
+              <li><span class="line-ref">next()</span> — ينقل الطلب للـ controller التالي</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-group="code" data-tab="login">
+          <div class="code-wrap">
+            <div class="code-header"><span>backend/controllers/authController.js + AuthContext.jsx</span><button class="copy-btn">نسخ</button></div>
+            <pre><code>// Backend — loginUser
+const user = await User.findOne({ email });
+if (user && (await user.matchPassword(password))) {
+  res.json({
+    _id: user._id, name: user.name, email: user.email,
+    isAdmin: user.isAdmin, token: generateToken(user._id),
+  });
+}
+
+// Frontend — AuthContext.login
+const data = await authAPI.login({ email, password });
+setUser(data);
+localStorage.setItem('userInfo', JSON.stringify(data));</code></pre>
+          </div>
+          <div class="code-does">
+            <h4>🔍 ما يفعل Login؟</h4>
+            <ol>
+              <li>Frontend يرسل email + password لـ <span class="line-ref">POST /api/auth/login</span></li>
+              <li>Backend يبحث User في MongoDB بـ <span class="line-ref">User.findOne({ email })</span></li>
+              <li><span class="line-ref">matchPassword</span> — bcrypt يقارن password مع hash</li>
+              <li>إذا صح — <span class="line-ref">generateToken(user._id)</span> ينشئ JWT صالح 7 أيام</li>
+              <li>يرجع JSON: { token, name, email, isAdmin }</li>
+              <li>Frontend يحفظ في <span class="line-ref">localStorage.userInfo</span> ويحدّث AuthContext</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-group="code" data-tab="cart">
+          <div class="code-wrap">
+            <div class="code-header"><span>frontend/src/context/CartContext.jsx</span><button class="copy-btn">نسخ</button></div>
+            <pre><code>const [cartItems, setCartItems] = useState(loadCart);
+
+useEffect(() => {
+  localStorage.setItem('cartItems', JSON.stringify(cartItems));
+}, [cartItems]);
+
+const addToCart = (product, quantity = 1) => {
+  setCartItems((prev) => {
+    const existing = prev.find((item) => item._id === product._id);
+    if (existing) {
+      return prev.map((item) =>
+        item._id === product._id
+          ? { ...item, quantity: item.quantity + quantity }
+          : item
+      );
+    }
+    return [...prev, { ...product, quantity }];
+  });
+};</code></pre>
+          </div>
+          <div class="code-does">
+            <h4>🔍 ما يفعل CartContext؟</h4>
+            <ol>
+              <li><span class="line-ref">loadCart</span> — عند فتح التطبيق يقرأ cartItems من localStorage</li>
+              <li><span class="line-ref">useState</span> — يحفظ السلة في React state للعرض الفوري</li>
+              <li><span class="line-ref">useEffect</span> — كلما تغيّرت السلة يحفظها في localStorage</li>
+              <li><span class="line-ref">addToCart</span> — إذا المنتج موجود يزيد quantity، وإلا يضيف سطر جديد</li>
+              <li>لا يوجد طلب Backend — السلة <strong>client-side فقط</strong> حتى Checkout</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-group="code" data-tab="api">
+          <div class="code-wrap">
+            <div class="code-header"><span>frontend/src/services/api.js</span><button class="copy-btn">نسخ</button></div>
+            <pre><code>const getAuthHeaders = () => {
+  const userInfo = localStorage.getItem('userInfo');
+  const token = userInfo ? JSON.parse(userInfo).token : null;
+  return {
+    'Content-Type': 'application/json',
+    ...(token && { Authorization: `Bearer ${token}` }),
+  };
+};
+
+export const orderAPI = {
+  create: (orderData) =>
+    fetch('/api/orders', {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(orderData),
+    }).then(handleResponse),
+};</code></pre>
+          </div>
+          <div class="code-does">
+            <h4>🔍 ما يفعل api.js؟</h4>
+            <ol>
+              <li><span class="line-ref">getAuthHeaders()</span> — يقرأ token من localStorage ويبني headers</li>
+              <li>يضيف <span class="line-ref">Authorization: Bearer token</span> إذا المستخدم مسجّل</li>
+              <li><span class="line-ref">fetch('/api/orders')</span> — يرسل POST مع orderData كـ JSON</li>
+              <li>Vite Proxy يحوّل <code>/api/*</code> إلى <code>http://localhost:5000</code></li>
+              <li><span class="line-ref">handleResponse</span> — إذا خطأ يرمي Error برسالة من Server</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-group="code" data-tab="order">
+          <div class="code-wrap">
+            <div class="code-header"><span>backend/controllers/orderController.js</span><button class="copy-btn">نسخ</button></div>
+            <pre><code>for (const item of orderItems) {
+  const product = await Product.findById(item.product);
+  if (product.stock &lt; item.quantity) {
+    return res.status(400).json({ message: 'Insufficient stock' });
+  }
+  product.stock -= item.quantity;
+  await product.save();
+}
+
+const order = await Order.create({
+  user: req.user._id,
+  orderItems: itemsWithDetails,
+  shippingAddress,
+  totalPrice,
+  isPaid: true,        // dummy payment
+  status: 'processing',
+});</code></pre>
+          </div>
+          <div class="code-does">
+            <h4>🔍 ما يفعل createOrder؟</h4>
+            <ol>
+              <li>يمر على كل منتج في الطلب — يجلبه من MongoDB</li>
+              <li>إذا <span class="line-ref">stock &lt; quantity</span> — يرفض الطلب 400</li>
+              <li>ينقص stock ويحفظ Product — تحديث المخزون</li>
+              <li><span class="line-ref">Order.create()</span> — ينشئ document جديد في collection orders</li>
+              <li><span class="line-ref">user: req.user._id</span> — يربط الطلب بالمستخدم من JWT</li>
+              <li><span class="line-ref">isPaid: true</span> — dummy checkout بدون payment gateway</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-group="code" data-tab="app">
+          <div class="code-wrap">
+            <div class="code-header"><span>frontend/src/App.jsx — React Router</span><button class="copy-btn">نسخ</button></div>
+            <pre><code>&lt;Routes&gt;
+  &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+  &lt;Route path="/products/:id" element={&lt;ProductDetails /&gt;} /&gt;
+  &lt;Route path="/cart" element={&lt;Cart /&gt;} /&gt;
+  &lt;Route path="/orders" element={
+    &lt;ProtectedRoute&gt;&lt;MyOrders /&gt;&lt;/ProtectedRoute&gt;
+  } /&gt;
+  &lt;Route path="/admin/products" element={
+    &lt;ProtectedRoute adminOnly&gt;&lt;AdminProducts /&gt;&lt;/ProtectedRoute&gt;
+  } /&gt;
+&lt;/Routes&gt;</code></pre>
+          </div>
+          <div class="code-does">
+            <h4>🔍 ما يفعل App.jsx؟</h4>
+            <ol>
+              <li><span class="line-ref">Routes</span> — حاوية كل مسارات التطبيق</li>
+              <li><span class="line-ref">Route path="/"</span> — عند / يعرض Home</li>
+              <li><span class="line-ref">:id</span> — parameter ديناميكي — id المنتج من URL</li>
+              <li><span class="line-ref">ProtectedRoute</span> — يلف Orders و Admin — يتطلب login</li>
+              <li><span class="line-ref">adminOnly</span> — Admin فقط يدخل /admin/products</li>
+              <li>Navbar مخفي في /login و /register — <span class="line-ref">isAuthPage</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Flow -->
+      <section id="flow">
+        <div class="section-label">08 — Data Flow</div>
+        <h2>تدفق البيانات — 4 سيناريوهات</h2>
+
+        <h3>① تسجيل الدخول</h3>
+        <p>Login Form → AuthContext.login() → POST /api/auth/login → bcrypt + JWT → localStorage.userInfo</p>
+
+        <h3>② إضافة للسلة</h3>
+        <p>ProductDetails → addToCart() → CartContext state → localStorage.cartItems — <strong>بدون Backend</strong></p>
+
+        <h3>③ Checkout</h3>
+        <p>Checkout → POST /api/orders + Bearer token → orderController → MongoDB Order + stock update → clearCart()</p>
+
+        <h3>④ Admin CRUD</h3>
+        <p>AdminProducts → POST/PUT/DELETE /api/products + admin token → productController → MongoDB Product</p>
+      </section>
+
+      <!-- API -->
+      <section id="api">
+        <div class="section-label">09 — REST API</div>
+        <h2>API Endpoints</h2>
+        <table>
+          <thead><tr><th>Method</th><th>Endpoint</th><th>الصلاحية</th></tr></thead>
+          <tbody>
+            <tr><td>POST</td><td><code>/api/auth/register</code></td><td>عام</td></tr>
+            <tr><td>POST</td><td><code>/api/auth/login</code></td><td>عام</td></tr>
+            <tr><td>GET</td><td><code>/api/products</code></td><td>عام</td></tr>
+            <tr><td>POST</td><td><code>/api/products</code></td><td>Admin</td></tr>
+            <tr><td>POST</td><td><code>/api/orders</code></td><td>JWT</td></tr>
+            <tr><td>GET</td><td><code>/api/orders/myorders</code></td><td>JWT</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- File Tree -->
+      <section id="files">
+        <div class="section-label">10 — File Map</div>
+        <h2>خريطة ملفات المشروع</h2>
+        <div class="tree">
+<span class="folder">QuickCart/</span>
+├── <span class="folder">frontend/</span>          <span class="comment">← React (port 3000)</span>
+│   ├── <span class="file">src/main.jsx</span>       <span class="comment">← React entry</span>
+│   ├── <span class="file">src/App.jsx</span>        <span class="comment">← React Router</span>
+│   ├── <span class="folder">src/pages/</span>         <span class="comment">← Home, Cart, Checkout...</span>
+│   ├── <span class="folder">src/context/</span>       <span class="comment">← Auth + Cart state</span>
+│   ├── <span class="file">src/services/api.js</span> <span class="comment">← fetch + JWT</span>
+│   ├── <span class="file">package.json</span>      <span class="comment">← dependencies + scripts</span>
+│   ├── <span class="file">package-lock.json</span> <span class="comment">← قفل إصدارات npm</span>
+│   └── <span class="file">vite.config.js</span>     <span class="comment">← proxy /api → 5000</span>
+├── <span class="folder">backend/</span>           <span class="comment">← Express (port 5000)</span>
+│   ├── <span class="file">server.js</span>            <span class="comment">← Express entry</span>
+│   ├── <span class="file">package.json</span>         <span class="comment">← express, mongoose, jwt...</span>
+│   ├── <span class="file">package-lock.json</span>    <span class="comment">← ~2000+ سطر — شجرة الحزم</span>
+│   ├── <span class="folder">routes/</span>            <span class="comment">← URL mapping</span>
+│   ├── <span class="folder">controllers/</span>       <span class="comment">← business logic</span>
+│   ├── <span class="folder">middleware/</span>        <span class="comment">← JWT protect + admin</span>
+│   ├── <span class="folder">models/</span>            <span class="comment">← MongoDB schemas</span>
+│   └── <span class="file">config/db.js</span>       <span class="comment">← MongoDB connection</span>
+├── <span class="folder">study-portal/</span>      <span class="comment">← هذا الموقع للدراسة</span>
+├── <span class="folder">docs/</span>              <span class="comment">← أدلة Markdown</span>
+└── <span class="file">docker-compose.yml</span> <span class="comment">← MongoDB container</span>
+        </div>
+      </section>
+
+      <!-- Q&A -->
+      <section id="qa">
+        <div class="section-label">11 — Q&amp;A</div>
+        <h2>أسئلة المناقشة المتوقعة</h2>
+
+        <div class="accordion-item">
+          <button class="accordion-q">لماذا MERN Stack؟</button>
+          <div class="accordion-a">JavaScript في كل الطبقات. MongoDB مرن للمنتجات (documents). Express سريع لـ REST API. React لـ SPA تفاعلية.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-q">لماذا JWT وليس Sessions؟</button>
+          <div class="accordion-a">Stateless — الخادم لا يحفظ session. Token في header. مناسب لـ SPA وREST API.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-q">أين تُخزَّن السلة؟</button>
+          <div class="accordion-a">React Context + localStorage (client-side). الطلب فقط يُحفظ في MongoDB عند checkout.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-q">كيف تحمي Admin routes؟</button>
+          <div class="accordion-a">Backend: middleware protect ثم admin. Frontend: ProtectedRoute adminOnly.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-q">ما الفرق بين Model و Controller و Route؟</button>
+          <div class="accordion-a">Model = شكل البيانات (Schema). Controller = المنطق. Route = رابط URL → Controller.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-q">ماذا تطوّر لاحقاً؟</button>
+          <div class="accordion-a">Stripe payment، cart في DB، pagination، image upload، unit tests، refresh tokens.</div>
+        </div>
+
+        <h3 style="margin-top:2rem">جملة الافتتاح</h3>
+        <div class="explain">"QuickCart — E-commerce MERN: JWT auth، product catalog مع filters، cart client-side، dummy checkout، Admin CRUD."</div>
+
+        <h3>جملة الختام</h3>
+        <div class="explain">"REST API، JWT، CRUD، luxury UI بـ Tailwind. Checkout وهمي مناسب للمشروع الجامعي. البنية قابلة للتوسع."</div>
+      </section>
+
+      <footer class="site-footer">
+        <strong>Designed &amp; Developed by ENG.MUSTAFA AL DAYOUB</strong><br />
+        QuickCart Study Portal · MERN E-commerce
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/glossary-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

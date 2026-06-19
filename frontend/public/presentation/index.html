@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل عرض مشروع QuickCart — ENG.MUSTAFA AL DAYOUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">QuickCart</div>
+      <div class="sidebar-sub">MERN · Presentation</div>
+      <div class="sidebar-author">ENG.MUSTAFA AL DAYOUB<br />Full-Stack MERN · E-commerce</div>
+      <ul class="toc">
+        <li><a href="#cover" class="active">الغلاف</a></li>
+        <li><a href="#ch1">١ — ما هو المشروع؟</a></li>
+        <li><a href="#ch2">٢ — لماذا MERN؟</a></li>
+        <li><a href="#ch3">٣ — MongoDB</a></li>
+        <li><a href="#ch4">٤ — Express.js</a></li>
+        <li><a href="#ch5">٥ — React</a></li>
+        <li><a href="#ch6">٦ — Node.js</a></li>
+        <li><a href="#ch7">٧ — React Router</a></li>
+        <li><a href="#ch8">٨ — JWT والمصادقة</a></li>
+        <li><a href="#ch9">٩ — المنتجات</a></li>
+        <li><a href="#ch10">١٠ — السلة</a></li>
+        <li><a href="#ch11">١١ — الطلبات</a></li>
+        <li><a href="#ch12">١٢ — لوحة Admin</a></li>
+        <li><a href="#ch13">١٣ — التصميم</a></li>
+        <li><a href="#ch14">١٤ — المعمارية</a></li>
+        <li><a href="#ch15">١٥ — API</a></li>
+        <li><a href="#ch16">١٦ — سيناريو العرض</a></li>
+        <li><a href="#ch17">١٧ — الختام</a></li>
+      </ul>
+      <div class="sidebar-actions">
+        <a href="http://localhost:3000" target="_blank" class="btn btn-gold">افتح التطبيق</a>
+        <a href="/study/" target="_blank" class="btn btn-outline">بوابة الدراسة</a>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <!-- Cover -->
+      <header class="cover-hero chapter reveal" id="cover">
+        <div class="cover-bg">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&auto=format&fit=crop&q=80" alt="" />
+        </div>
+        <div class="cover-overlay"></div>
+        <div class="cover-content">
+          <div class="cover-tag">University Project · Full-Stack MERN</div>
+          <h1>QuickCart<br /><em>التقنيات والمعمارية</em></h1>
+          <p class="cover-sub">MongoDB · Express · React · Node.js — آلية العمل، الميزات، وسيناريو العرض</p>
+          <div class="cover-meta">
+            ENG.MUSTAFA AL DAYOUB<br />
+            Frontend :3000 · Backend :5000
+          </div>
+          <div class="box box-highlight">
+            <div class="box-label">الافتتاح</div>
+            مشروع QuickCart تطبيق تجارة إلكترونية full-stack مبني بـ MERN Stack — JWT، catalog منتجات مع فلاتر، سلة تسوق، checkout وهمي، ولوحة Admin. التصميم luxury minimal بـ React و Tailwind CSS.
+          </div>
+        </div>
+      </header>
+
+      <!-- Chapter 1 -->
+      <article class="chapter reveal" id="ch1">
+        <div class="chapter-num">الفصل ١</div>
+        <h2>ما هو مشروع QuickCart؟</h2>
+        <p>
+          <strong>QuickCart</strong> تطبيق ويب للتجارة الإلكترونية (E-commerce). المستخدم يسجّل حساباً أو يدخل،
+          يتصفح المنتجات ويفلترها، يضيف للسلة، ينفّذ عملية شراء وهمية، ويشاهد طلباته.
+          المدير (Admin) يدير المنتجات: إضافة، تعديل، حذف.
+        </p>
+        <h3>ماذا يفعل التطبيق؟</h3>
+        <ul>
+          <li><strong>Authentication</strong> — تسجيل، دخول، خروج عبر JWT</li>
+          <li><strong>Product Catalog</strong> — 24 منتج في 4 فئات مع فلاتر</li>
+          <li><strong>Shopping Cart</strong> — سلة محلية في المتصفح</li>
+          <li><strong>Checkout</strong> — إنشاء طلب وهمي (بدون دفع حقيقي)</li>
+          <li><strong>Orders</strong> — عرض تاريخ الطلبات</li>
+          <li><strong>Admin CRUD</strong> — إدارة المنتجات للمدير فقط</li>
+        </ul>
+        <div class="box box-path">frontend/ ← الواجهة · backend/ ← API · MongoDB ← قاعدة البيانات</div>
+        <div class="feature-pills">
+          <span class="pill">JWT Auth</span>
+          <span class="pill">24 Products</span>
+          <span class="pill">Shopping Cart</span>
+          <span class="pill">Mock Checkout</span>
+          <span class="pill">Admin CRUD</span>
+        </div>
+      </article>
+
+      <!-- Chapter 2 -->
+      <article class="chapter reveal" id="ch2">
+        <div class="chapter-num">الفصل ٢</div>
+        <h2>لماذا استخدمنا MERN Stack؟</h2>
+        <p>
+          <strong>MERN</strong> اختصار لأربع تقنيات: MongoDB، Express، React، Node.js.
+          السبب الرئيسي: <strong>JavaScript في كل الطبقات</strong> — لغة واحدة للواجهة والخادم.
+        </p>
+        <ul>
+          <li><strong>MongoDB</strong> — قاعدة NoSQL مرنة، مناسبة للمنتجات والطلبات (documents)</li>
+          <li><strong>Express</strong> — إطار سريع لبناء REST API</li>
+          <li><strong>React</strong> — واجهة تفاعلية SPA بدون reload كامل</li>
+          <li><strong>Node.js</strong> — تشغيل JavaScript على الخادم</li>
+        </ul>
+        <div class="mern-tabs">
+          <button type="button" class="mern-tab" data-mern="M"><span class="char">M</span><span class="name">MongoDB</span></button>
+          <button type="button" class="mern-tab" data-mern="E"><span class="char">E</span><span class="name">Express</span></button>
+          <button type="button" class="mern-tab" data-mern="R"><span class="char">R</span><span class="name">React</span></button>
+          <button type="button" class="mern-tab" data-mern="N"><span class="char">N</span><span class="name">Node.js</span></button>
+        </div>
+        <div class="mern-panel" id="mernPanel"></div>
+        <div class="box box-highlight">
+          <div class="box-label">ملخص</div>
+          اخترنا MERN لأن JavaScript في كل الطبقات، MongoDB مرنة للمنتجات، Express سريع لـ REST API، و React لـ SPA تفاعلية.
+        </div>
+      </article>
+
+      <!-- Chapter 3 MongoDB -->
+      <article class="chapter reveal" id="ch3">
+        <div class="chapter-num">الفصل ٣</div>
+        <h2>MongoDB — قاعدة البيانات</h2>
+        <h3>ما هي MongoDB؟</h3>
+        <p>
+          MongoDB قاعدة بيانات <strong>NoSQL</strong> — لا تستخدم جداول SQL التقليدية.
+          البيانات تُخزَّن كـ <strong>documents</strong> (مثل JSON) داخل <strong>collections</strong>.
+        </p>
+        <h3>أين توجد في مشروعنا؟</h3>
+        <div class="box box-path">backend/models/User.js · Product.js · Order.js
+backend/config/db.js
+docker-compose.yml (port 27017)</div>
+        <h3>كيف تعمل؟</h3>
+        <ol>
+          <li>عند تشغيل Backend، <code>connectDB()</code> يتصل بـ MongoDB</li>
+          <li><strong>Mongoose</strong> (ODM) يربط Node.js بـ MongoDB ويعرّف Schemas</li>
+          <li>كل Model = collection: User، Product، Order</li>
+          <li>Controllers تستخدم: <code>Product.find()</code>، <code>Order.create()</code>، إلخ</li>
+        </ol>
+        <h3>Models الثلاثة</h3>
+        <table>
+          <tr><th>Model</th><th>ماذا يخزّن</th></tr>
+          <tr><td>User</td><td>name, email, password (مشفّر), isAdmin</td></tr>
+          <tr><td>Product</td><td>name, price, category, stock, image, description</td></tr>
+          <tr><td>Order</td><td>user, orderItems[], shippingAddress, totalPrice, status, isPaid</td></tr>
+        </table>
+        <div class="box box-highlight">
+          <div class="box-label">ملخص</div>
+          MongoDB NoSQL — documents مرنة. Mongoose يعرّف Schemas. ثلاث collections: users، products، orders.
+        </div>
+      </article>
+
+      <!-- Chapter 4 Express -->
+      <article class="chapter reveal" id="ch4">
+        <div class="chapter-num">الفصل ٤</div>
+        <h2>Express.js — الخادم و REST API</h2>
+        <h3>ما هو Express؟</h3>
+        <p>
+          Express إطار عمل (framework) مبني على Node.js لبناء <strong>REST API</strong>.
+          يستقبل طلبات HTTP من Frontend ويرجع JSON.
+        </p>
+        <h3>أين توجد؟</h3>
+        <div class="box box-path">backend/server.js ← نقطة الدخول
+backend/routes/ ← authRoutes, productRoutes, orderRoutes
+backend/controllers/ ← المنطق
+backend/middleware/authMiddleware.js ← JWT</div>
+        <h3>كيف يعمل؟ — فصل المسؤوليات</h3>
+        <ul>
+          <li><strong>Route</strong> — يربط URL + HTTP method بدالة (مثل GET /api/products)</li>
+          <li><strong>Controller</strong> — ينفّذ المنطق (login، createOrder، getProducts)</li>
+          <li><strong>Middleware</strong> — دالة بين الطلب والرد (protect للJWT، cors، express.json())</li>
+        </ul>
+        <div class="box box-code">app.use('/api/auth', authRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/orders', orderRoutes);</div>
+        <div class="box box-highlight">
+          <div class="box-label">ملخص</div>
+          Express يبني REST API. Routes تربط URLs، Controllers تنفّذ المنطق، Middleware يحمي المسارات. Port 5000.
+        </div>
+      </article>
+
+      <!-- Chapter 5 React -->
+      <article class="chapter reveal" id="ch5">
+        <div class="chapter-num">الفصل ٥</div>
+        <h2>React — واجهة المستخدم</h2>
+        <h3>ما هو React؟</h3>
+        <p>
+          React مكتبة JavaScript لبناء واجهات المستخدم. تعتمد على <strong>Components</strong> (مكوّنات)
+          و <strong>State</strong> (حالة) — عند تغيّر State، React يُحدّث الشاشة تلقائياً.
+        </p>
+        <h3>أين توجد؟</h3>
+        <div class="box box-path">frontend/src/main.jsx ← نقطة الدخول
+frontend/src/App.jsx ← المكوّن الرئيسي
+frontend/src/pages/ ← Home, Cart, Checkout, Login...
+frontend/src/components/ ← Navbar, ProductCard, Footer...
+frontend/src/context/ ← AuthContext, CartContext</div>
+        <h3>كيف يعمل؟</h3>
+        <ol>
+          <li><code>main.jsx</code> يركّب التطبيق على <code>#root</code></li>
+          <li><code>AuthProvider</code> و <code>CartProvider</code> يلفّان التطبيق — state مشترك</li>
+          <li>كل Page = Component (Home، Cart، Checkout...)</li>
+          <li><code>api.js</code> يرسل fetch requests للـ Backend</li>
+        </ol>
+        <div class="box box-highlight">
+          <div class="box-label">ملخص</div>
+          React يبني UI بـ Components و State. Context لمشاركة user والسلة. Port 3000 عبر Vite.
+        </div>
+      </article>
+
+      <!-- Chapter 6 Node -->
+      <article class="chapter reveal" id="ch6">
+        <div class="chapter-num">الفصل ٦</div>
+        <h2>Node.js — بيئة التشغيل</h2>
+        <p>
+          Node.js يسمح بتشغيل JavaScript <strong>على الخادم</strong> (خارج المتصفح).
+          Express يعمل فوق Node.js. بدون Node لا يعمل Backend.
+        </p>
+        <div class="box box-path">backend/server.js · npm run dev · port 5000</div>
+        <p>التشغيل: <code>cd backend && npm run dev</code></p>
+      </article>
+
+      <!-- Chapter 7 Router -->
+      <article class="chapter reveal" id="ch7">
+        <div class="chapter-num">الفصل ٧</div>
+        <h2>React Router — التنقل بين الصفحات</h2>
+        <p>
+          React Router مكتبة للتنقل في <strong>SPA</strong> (Single Page Application) —
+          الصفحة لا تُعاد تحميلها؛ React يبدّل المكوّن حسب URL.
+        </p>
+        <h3>المسارات في مشروعنا</h3>
+        <table>
+          <tr><th>المسار</th><th>الصفحة</th><th>الحماية</th></tr>
+          <tr><td><code>/</code></td><td>Home</td><td>عام</td></tr>
+          <tr><td><code>/products/:id</code></td><td>ProductDetails</td><td>عام</td></tr>
+          <tr><td><code>/cart</code></td><td>Cart</td><td>عام</td></tr>
+          <tr><td><code>/checkout</code></td><td>Checkout</td><td>يتطلب login</td></tr>
+          <tr><td><code>/orders</code></td><td>MyOrders</td><td>ProtectedRoute</td></tr>
+          <tr><td><code>/admin/products</code></td><td>AdminProducts</td><td>adminOnly</td></tr>
+        </table>
+        <div class="box box-path">frontend/src/App.jsx · ProtectedRoute.jsx</div>
+      </article>
+
+      <!-- Chapter 8 JWT -->
+      <article class="chapter reveal" id="ch8">
+        <div class="chapter-num">الفصل ٨</div>
+        <h2>JWT — المصادقة (Authentication)</h2>
+        <h3>ما هو JWT؟</h3>
+        <p>
+          JWT = JSON Web Token — string مشفّر يثبت أن المستخدم مسجّل الدخول.
+          <strong>Stateless</strong>: الخادم لا يحفظ session؛ كل طلب يحمل Token.
+        </p>
+        <h3>كيف يعمل — خطوة بخطوة</h3>
+        <ol class="flow-list">
+          <li>المستخدم يدخل email + password في Login</li>
+          <li>Frontend يرسل POST /api/auth/login</li>
+          <li>Backend: bcrypt يقارن password مع hash في User</li>
+          <li>إذا صح: ينشئ JWT ويرجع { token, name, email, isAdmin }</li>
+          <li>Frontend يحفظ في localStorage.userInfo</li>
+          <li>كل طلب محمي يرسل: Authorization: Bearer &lt;token&gt;</li>
+          <li>Middleware protect يفك Token ويضع req.user</li>
+        </ol>
+        <div class="box box-path">authController.js · authMiddleware.js · AuthContext.jsx · api.js</div>
+        <div class="box box-highlight">
+          <div class="box-label">ملخص</div>
+          JWT stateless — token في header. bcrypt يشفّر passwords. protect middleware يتحقق من كل طلب محمي.
+        </div>
+      </article>
+
+      <!-- Chapter 9 Products -->
+      <article class="chapter reveal" id="ch9">
+        <div class="chapter-num">الفصل ٩</div>
+        <h2>المنتجات — Catalog و CRUD</h2>
+        <p>
+          24 منتج في 4 فئات: Electronics، Fashion، Home Decor، Accessories.
+          GET /api/products للجميع. Admin فقط: POST/PUT/DELETE.
+        </p>
+        <h3>الفلاتر</h3>
+        <p>
+          الفلاتر (Category، Price) تعمل في <strong>Frontend فقط</strong> —
+          بعد جلب كل المنتجات، <code>filterProducts()</code> يفلتر array محلياً بدون طلب جديد.
+        </p>
+        <div class="box box-path">Home.jsx · ProductFilter.jsx · productController.js · mockProducts.js</div>
+      </article>
+
+      <!-- Chapter 10 Cart -->
+      <article class="chapter reveal" id="ch10">
+        <div class="chapter-num">الفصل ١٠</div>
+        <h2>سلة التسوق — كيف تعمل؟</h2>
+        <p>
+          السلة <strong>ليست في قاعدة البيانات</strong>. تُدار بـ React Context + localStorage.
+        </p>
+        <ol class="flow-list">
+          <li>addToCart(product) — CartContext يحدّث state</li>
+          <li>useEffect يحفظ cartItems في localStorage</li>
+          <li>عند إغلاق المتصفح — السلة تبقى</li>
+          <li>عند Checkout — POST /api/orders ينقل البيانات للـ Backend</li>
+          <li>clearCart() بعد نجاح الطلب</li>
+        </ol>
+        <div class="box box-path">frontend/src/context/CartContext.jsx</div>
+        <div class="box box-highlight">
+          <div class="box-label">ملخص</div>
+          السلة client-side — Context + localStorage. أسرع ولا تحتاج login. DB فقط عند checkout.
+        </div>
+      </article>
+
+      <!-- Chapter 11 Orders -->
+      <article class="chapter reveal" id="ch11">
+        <div class="chapter-num">الفصل ١١</div>
+        <h2>الطلبات و Checkout — كيف يعمل؟</h2>
+        <p>Checkout <strong>وهمي</strong> — لا Stripe/PayPal. isPaid=true مباشرة.</p>
+        <ol class="flow-list">
+          <li>المستخدم يملأ عنوان الشحن في Checkout</li>
+          <li>POST /api/orders مع orderItems + shippingAddress + JWT</li>
+          <li>Backend يتحقق stock لكل منتج</li>
+          <li>ينقص stock في Product</li>
+          <li>ينشئ Order في MongoDB — isPaid: true</li>
+          <li>Frontend: clearCart() → redirect /orders/:id</li>
+        </ol>
+        <div class="box box-path">Checkout.jsx · orderController.js · Order.js model</div>
+      </article>
+
+      <!-- Chapter 12 Admin -->
+      <article class="chapter reveal" id="ch12">
+        <div class="chapter-num">الفصل ١٢</div>
+        <h2>لوحة Admin — CRUD</h2>
+        <p>
+          Admin فقط (isAdmin: true) يدير المنتجات.
+          حماية مزدوجة: Backend (protect + admin) + Frontend (ProtectedRoute adminOnly).
+        </p>
+        <div class="box box-info">
+          <div class="box-label">حساب Admin</div>
+          admin@quickcart.com / admin123
+          <button type="button" class="btn btn-outline btn-sm" data-copy="admin@quickcart.com" style="margin-right:0.5rem;margin-top:0.5rem">نسخ email</button>
+          <button type="button" class="btn btn-outline btn-sm" data-copy="admin123">نسخ password</button>
+        </div>
+        <div class="box box-path">AdminProducts.jsx · productRoutes.js · authMiddleware admin</div>
+      </article>
+
+      <!-- Chapter 13 UI -->
+      <article class="chapter reveal" id="ch13">
+        <div class="chapter-num">الفصل ١٣</div>
+        <h2>التصميم — Tailwind CSS</h2>
+        <ul>
+          <li><strong>Tailwind CSS</strong> — utility classes (bg-white, font-serif)</li>
+          <li><strong>Playfair Display</strong> — للعناوين</li>
+          <li><strong>Inter</strong> — للنص</li>
+          <li>ألوان: Jet، White، Champagne، Gold</li>
+          <li>Login/Register: split-screen + floating labels</li>
+          <li>LuxuryImage: fallback إذا فشلت صورة المنتج</li>
+        </ul>
+        <div class="box box-highlight">
+          <div class="box-label">ملخص</div>
+          Footer: Designed & Developed by ENG.MUSTAFA AL DAYOUB. Luxury minimal design.
+        </div>
+      </article>
+
+      <!-- Chapter 14 Architecture -->
+      <article class="chapter reveal" id="ch14">
+        <div class="chapter-num">الفصل ١٤</div>
+        <h2>معمارية المشروع — الصورة الكاملة</h2>
+        <div class="pipeline">
+          <button type="button" class="pipe-node" data-node="browser">المتصفح</button>
+          <span class="pipe-arrow">←</span>
+          <button type="button" class="pipe-node" data-node="react">React<div class="port">:3000</div></button>
+          <span class="pipe-arrow">←</span>
+          <button type="button" class="pipe-node" data-node="express">Express<div class="port">:5000</div></button>
+          <span class="pipe-arrow">←</span>
+          <button type="button" class="pipe-node" data-node="mongo">MongoDB<div class="port">:27017</div></button>
+        </div>
+        <div class="pipe-detail" id="pipeDetail"></div>
+        <p>Frontend <strong>لا يتصل</strong> بقاعدة البيانات مباشرة — فقط عبر API.</p>
+        <p>Vite proxy: طلبات <code>/api/*</code> تُوجَّه تلقائياً إلى localhost:5000</p>
+      </article>
+
+      <!-- Chapter 15 API -->
+      <article class="chapter reveal" id="ch15">
+        <div class="chapter-num">الفصل ١٥</div>
+        <h2>REST API — Endpoints</h2>
+        <table>
+          <tr><th>Method</th><th>Endpoint</th><th>من يستخدمه</th></tr>
+          <tr><td>POST</td><td>/api/auth/register</td><td>الجميع</td></tr>
+          <tr><td>POST</td><td>/api/auth/login</td><td>الجميع</td></tr>
+          <tr><td>GET</td><td>/api/products</td><td>الجميع</td></tr>
+          <tr><td>POST/PUT/DELETE</td><td>/api/products</td><td>Admin</td></tr>
+          <tr><td>POST</td><td>/api/orders</td><td>مستخدم مسجّل (JWT)</td></tr>
+          <tr><td>GET</td><td>/api/orders/myorders</td><td>مستخدم مسجّل</td></tr>
+        </table>
+        <p>REST = GET (read)، POST (create)، PUT (update)، DELETE (delete)</p>
+      </article>
+
+      <!-- Chapter 16 Demo -->
+      <article class="chapter reveal" id="ch16">
+        <div class="chapter-num">الفصل ١٦</div>
+        <h2>سيناريو العرض</h2>
+        <p>افتح التطبيق في tab ثانٍ: <a href="http://localhost:3000" target="_blank" style="color:var(--gold)">http://localhost:3000</a></p>
+        <div class="box box-info">
+          <div class="box-label">حساب User</div>
+          user@quickcart.com / user123
+          <button type="button" class="btn btn-outline btn-sm" data-copy="user@quickcart.com" style="margin-right:0.5rem;margin-top:0.5rem">نسخ email</button>
+          <button type="button" class="btn btn-outline btn-sm" data-copy="user123">نسخ password</button>
+        </div>
+        <div class="demo-steps" id="demoSteps"></div>
+      </article>
+
+      <!-- Chapter 17 Closing -->
+      <article class="chapter reveal" id="ch17">
+        <div class="chapter-num">الفصل ١٧</div>
+        <h2>الختام</h2>
+        <div class="box box-highlight">
+          <div class="box-label">الختام</div>
+          المشروع يطبّق full-stack MERN مع REST API، JWT authentication، CRUD للمنتجات والطلبات، وسلة client-side.
+          التصميم luxury minimal بـ Tailwind. Checkout وهمي مناسب لحجم مشروع جامعي، والبنية قابلة للتوسع
+          (Stripe، cart in DB، tests).
+        </div>
+        <h3>تحسينات مستقبلية (إذا سُئلت)</h3>
+        <ul>
+          <li>Payment gateway حقيقي (Stripe)</li>
+          <li>Cart في Database للمستخدم المسجّل</li>
+          <li>Pagination و Search</li>
+          <li>Image upload</li>
+          <li>Unit tests</li>
+        </ul>
+      </article>
+
+      <footer class="footer">
+        <strong>Designed & Developed by ENG.MUSTAFA AL DAYOUB</strong>
+        <span>QuickCart · MERN E-commerce</span>
+      </footer>
+    </main>
+  </div>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
